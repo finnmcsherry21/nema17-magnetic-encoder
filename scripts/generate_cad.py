@@ -74,13 +74,12 @@ def plug_and_cable(z_pcb_top):
 def motor():
     body = Pos(0, 0, -30) * Box(42.3, 42.3, 30, align=(Align.CENTER, Align.CENTER, Align.MIN))
     body = fillet(body.edges().filter_by(Axis.Z), 4.0) if True else body
-    # rear boss
-    body += Pos(0, 0, 0) * Cylinder(11.0, 1.6, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    # rear face flat at z = 0 (PCB sits directly on it)
     # recessed rear shaft end: 3.5 mm below rear face (Finn's single-shaft motors)
     body -= Pos(0, 0, -3.5) * Cylinder(2.5, 3.5 + 1.6 + 0.1, align=(Align.CENTER, Align.CENTER, Align.MIN))
     for sx in (-1, 1):
         for sy in (-1, 1):
-            body -= Pos(sx * PITCH / 2, sy * PITCH / 2, -5) * Cylinder(1.25, 5.1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+            body -= Pos(sx * PITCH / 2, sy * PITCH / 2, -5) * Cylinder(1.5, 5.1, align=(Align.CENTER, Align.CENTER, Align.MIN))
     body.label = "NEMA17_motor_rear"
     return body
 
