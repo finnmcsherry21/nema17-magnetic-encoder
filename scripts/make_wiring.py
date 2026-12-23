@@ -56,10 +56,10 @@ src = {
     "SCL": pcb_pt(3.81, 8.0),
 }
 dst = {
-    "VCC": esp_pt(169, 90),
-    "GND": esp_pt(240, 90),
-    "SDA": esp_pt(886, 90),
-    "SCL": esp_pt(1082, 90),
+    "VCC": esp_pt(1152, 90),   # 3V3 pin (far right on top row)
+    "GND": esp_pt(1082, 90),   # GND pin (2nd from right on top row)
+    "SDA": esp_pt(455, 90),    # D21 / GPIO21 (5th from left on top row)
+    "SCL": esp_pt(240, 90),    # D22 / GPIO22 (2nd from left on top row)
 }
 col = {"VCC": "#e02020", "GND": "#111111", "SDA": "#1f6fe0", "SCL": "#f0b400"}
 label = {"VCC": "VCC → 3V3", "GND": "GND → GND", "SDA": "SDA → GPIO21", "SCL": "SCL → GPIO22"}
@@ -67,7 +67,7 @@ label = {"VCC": "VCC → 3V3", "GND": "GND → GND", "SDA": "SDA → GPIO21", "S
 board_bottom = ey + pcb_s.height
 # lanes between boards, nested: outer wires use lower lanes? 
 # VCC is leftmost source and leftmost dest. Use separate horizontal lanes.
-lane = {"VCC": board_bottom + 330, "GND": board_bottom + 260, "SDA": board_bottom + 190, "SCL": board_bottom + 120}
+lane = {"VCC": board_bottom + 120, "GND": board_bottom + 210, "SDA": board_bottom + 300, "SCL": board_bottom + 390}
 # Check order: sources left->right VCC GND SDA SCL. If VCC lane is lowest, its vertical drop crosses nothing?
 # Horizontal segments at different y never overlap. Vertical segments are at different x. OK.
 
